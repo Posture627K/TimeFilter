@@ -1,4 +1,5 @@
-export CUDA_VISIBLE_DEVICES=3
+export CUDA_VISIBLE_DEVICES=0
+
 
 model_name=TimeFilter
 seq_len=96
@@ -7,7 +8,7 @@ for pred_len in 96 192 336
 do
 python -u run.py \
   --task_name long_term_forecast \
-  --is_training 1 \
+  --is_training 0 \
   --root_path ./data \
   --data_path ETTh1.csv \
   --model_id ETTh1_$seq_len'_'$pred_len \
@@ -39,7 +40,7 @@ for pred_len in 720
 do
 python -u run.py \
   --task_name long_term_forecast \
-  --is_training 1 \
+  --is_training 0 \
   --root_path ./data \
   --data_path ETTh1.csv \
   --model_id ETTh1_$seq_len'_'$pred_len \
